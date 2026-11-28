@@ -1,12 +1,12 @@
 /* Medical Terminology â€“ offline support.
    core: the app itself (refreshed when a new version is published)
    media: slides, thumbnails and audio (kept across versions) */
-const VER = "v1240-edge-voices";
+const VER = "v1241-3d-movements";
 const CORE = "mt-core-" + VER, MEDIA = "mt-media-stable";
 const CORE_FILES = ["./", "index.html", "data.js", "lecq.js", "facts.js", "narr.js", "narr_ar.js", "modules.js", 
   "app_logo.svg", "manifest.webmanifest", "files.json", "icons/icon-192.png", "icons/icon-512.png",
   "icons/apple-touch-icon.png", "icons/icon-maskable-512.png", "fonts/atkinson-hyperlegible-latin-400-italic.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/bricolage-grotesque-latin-400-normal.woff2", "fonts/bricolage-grotesque-latin-700-normal.woff2", "fonts/bricolage-grotesque-latin-800-normal.woff2", "fonts/cairo-arabic-400-normal.woff2", "fonts/cairo-arabic-600-normal.woff2", "fonts/cairo-arabic-700-normal.woff2", "fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", "fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2", "fonts/ibm-plex-sans-latin-400-normal.woff2", "fonts/ibm-plex-sans-latin-500-normal.woff2", "fonts/ibm-plex-sans-latin-600-normal.woff2", "fonts/ibm-plex-sans-latin-700-normal.woff2", "fonts/montserrat-latin-400-normal.woff2", "fonts/montserrat-latin-600-normal.woff2", "fonts/montserrat-latin-800-normal.woff2"];
-const isMedia = p => /^(slides|thumbs|audio|narr|narr_f)\//.test(p);
+const isMedia = p => /^(slides|thumbs|audio|narr|narr_f|moveviewer)\//.test(p);
 
 /* v1.2.9: a redirected response (e.g. /index.html -> /) cannot answer a page navigation (ERR_FAILED), so rebuild it as a plain response. */
 async function clean(res){
@@ -89,7 +89,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url), scope = new URL(self.registration.scope);
   if(url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   let path = decodeURIComponent(url.pathname.slice(scope.pathname.length)) || "index.html";
-  if(req.mode === "navigate") path = "index.html";
+  if(req.mode === "navigate" && !path.startsWith("moveviewer/")) path = "index.html";
   e.respondWith((async () => {
     try{
       const res = await fromCacheOrNet(req, path);
