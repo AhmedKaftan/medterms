@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B2545">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Medical Terminology v1.2.45 · Designed by Ahmed Kaftan</title>
+<title>Medical Terminology v1.2.46 · Designed by Ahmed Kaftan</title>
 <link rel="icon" href="app_logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1343,7 +1343,7 @@ body.sfs .stagerow{flex:1 1 auto;min-height:0}
   <aside id="side">
     <div class="brand" id="homeBtn" title="Course overview" role="button" tabindex="0">
       <img class="blogo" src="app_logo.svg" alt="">
-      <div><div class="wm shine">Medical Terminology</div><div class="ver">Version 1.2.45 · Designed by Ahmed Kaftan</div></div>
+      <div><div class="wm shine">Medical Terminology</div><div class="ver">Version 1.2.46 · Designed by Ahmed Kaftan</div></div>
     </div>
     <button class="lvchip" id="lvChip" title="My progress"></button>
     <div id="sInstBox"></div>
@@ -1437,7 +1437,7 @@ body.sfs .stagerow{flex:1 1 auto;min-height:0}
 (function(){
 const A = window.APP, L = A.lectures, TM = A.terms;
 // TM[id] = [term, say, ar, def, defAr, cat, catAr, key(1/0), syllables, parts[[form,en,ar,type]]]
-const APP_VERSION = "1.2.45";
+const APP_VERSION = "1.2.46";
 const COLORS = ["#2E5C9A","#2D7A64","#B0642A","#5B4B9A","#A63D52","#957224","#2B7896","#1D7F7A"];
 const $ = (id) => document.getElementById(id);
 /* ===== Tablet install + offline ===== */
@@ -1723,6 +1723,7 @@ function renderHome(){
         </div>
       </div>
       <button class="atbox" id="aAtlas" type="button" aria-label="Open the 3D Human Atlas"><span class="ati" aria-hidden="true">🧍</span><span><b>3D Human Atlas</b><small>Explore the body in 3D: bones, muscles, vessels and organs, with English and Arabic names</small></span><span class="atg">Enter ▸</span></button>
+      ${WEB ? `<button class="atbox" id="aInst" type="button" style="background:linear-gradient(135deg,#0E6B4F,#1BA37A)"><span class="ati" aria-hidden="true">📲</span><span><b>Install the whole app</b><small>On PC or tablet: install it like a program and save every lecture, voice, 3D atlas and movement lab so it works with no internet</small></span><span class="atg" style="color:#0E6B4F">${STANDALONE() ? "Save all ▸" : "Install ▸"}</span></button>` : ""}
       <div class="credit"><b>Assist. Prof. Ahmed Naseer Kaftan</b>MBChB, MSc, FICMS, Chemical Pathologist<br>Department of Biochemistry, Faculty of Medicine, University of Kufa</div></div>
       <div class="case" id="case">
         <div class="csign">LECTURE COLLECTION</div>
@@ -1742,7 +1743,7 @@ function renderHome(){
     </div>
   </div>`;
   $("aResume").onclick = $("aCover").onclick = () => openLecture(rOK ? res[0] : 0, rk);
-  if($("aOff")) $("aOff").onclick = openOffline; $("hProg").onclick = renderProgress; $("aAtlas").onclick = $("aAtlas2").onclick = atlasOpen; $("aQuiz").onclick = () => openPractice("quiz", 0); $("aQuick").onclick = () => startQuick("all");
+  if($("aOff")) $("aOff").onclick = openOffline; if($("aInst")) $("aInst").onclick = instAll; $("hProg").onclick = renderProgress; $("aAtlas").onclick = $("aAtlas2").onclick = atlasOpen; $("aQuiz").onclick = () => openPractice("quiz", 0); $("aQuick").onclick = () => startQuick("all");
   $("aReview").onclick = () => openPractice("review"); $("aCase").onclick = () => { CS.phase = "list"; openPractice("case"); }; $("aLab").onclick = () => openPractice("lab");
   $("content").querySelectorAll(".bk").forEach(b => b.onclick = () => {
     const i = +b.dataset.i, reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
