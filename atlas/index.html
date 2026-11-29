@@ -4548,6 +4548,29 @@ three/build/three.module.js:
    * SPDX-License-Identifier: MIT
    *)
 */
-</script></body></html>
+</script><style id="modeCss">
+:root{--mcA:#1688e8;--mbA:#1f9d78;--mlA:#7a5af8;--mcBg:#eaf3fc;--mbBg:#e8f6f0;--mlBg:#f1edfe;--mcLn:#c9def5;--mbLn:#c4e6d8;--mlLn:#d9cffa}
+:root[data-atlas-theme=dark]{--mcA:#5fb0f0;--mbA:#3cc9a0;--mlA:#a48cff;--mcBg:#16293a;--mbBg:#12302a;--mlBg:#1f1a33;--mcLn:#2d4b66;--mbLn:#27493f;--mlLn:#3d3466}
+#left[data-mode] .card{border-top:3px solid var(--ma);background:var(--mbg);border-color:var(--mln)}
+#left[data-mode="c"]{--ma:var(--mcA);--mbg:var(--mcBg);--mln:var(--mcLn);--dark:var(--mcA)}
+#left[data-mode="b"]{--ma:var(--mbA);--mbg:var(--mbBg);--mln:var(--mbLn);--dark:var(--mbA)}
+#left[data-mode="l"]{--ma:var(--mlA);--mbg:var(--mlBg);--mln:var(--mlLn);--dark:var(--mlA)}
+#left[data-mode] .sw input:checked+u{background:var(--ma)}
+.lefttabs button[data-t="c"]{border-bottom:3px solid var(--mcA)}.lefttabs button[data-t="b"]{border-bottom:3px solid var(--mbA)}.lefttabs button[data-t="l"]{border-bottom:3px solid var(--mlA)}
+.lefttabs button[data-t="c"].on{background:var(--mcA)!important;border-color:var(--mcA)!important;color:#fff!important}
+.lefttabs button[data-t="b"].on{background:var(--mbA)!important;border-color:var(--mbA)!important;color:#fff!important}
+.lefttabs button[data-t="l"].on{background:var(--mlA)!important;border-color:var(--mlA)!important;color:#fff!important}
+</style>
+<script>(function(){
+var fr=null,tab=null;
+function mode(m){var l=document.getElementById("left");if(l)l.dataset.mode=m}
+function show(){if(!fr){fr=document.createElement("iframe");fr.id="lhFrame";fr.title="Layered Atlas";fr.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:60;background:var(--bg,#fff)";fr.src="layered/index.html";document.body.appendChild(fr)}fr.style.display="block";mode("l");if(tab){[].forEach.call(document.querySelectorAll(".lefttabs button"),function(b){b.classList.toggle("on",b===tab)})}}
+function hide(){if(fr)fr.style.display="none";var c=document.querySelector('.lefttabs button[data-t="c"]');if(c){c.click()}}
+addEventListener("message",function(e){if(e.data==="lh-close"&&e.origin===location.origin)hide()});
+function go(){var tabs=document.querySelector(".lefttabs"),left=document.getElementById("left");if(!tabs||!left){return setTimeout(go,400)}
+ if(!document.getElementById("lhTab")){tab=document.createElement("button");tab.id="lhTab";tab.dataset.t="l";tab.textContent="Layered Atlas \u00b7 \u0623\u0637\u0644\u0633 \u0627\u0644\u0637\u0628\u0642\u0627\u062a";tab.style.flex="1 1 100%";tabs.style.flexWrap="wrap";tabs.appendChild(tab);tab.addEventListener("click",show);
+  [].forEach.call(tabs.querySelectorAll("button"),function(b){if(b!==tab)b.addEventListener("click",function(){if(fr)fr.style.display="none";mode(b.dataset.t==="b"?"b":"c")})});mode("c")}}
+go()})();</script>
+<script src="nav.js"></script></body></html>
 
 
