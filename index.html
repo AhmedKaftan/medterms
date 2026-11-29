@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B2545">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Medical Terminology v1.2.42 · Designed by Ahmed Kaftan</title>
+<title>Medical Terminology v1.2.43 · Designed by Ahmed Kaftan</title>
 <link rel="icon" href="app_logo.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1342,7 +1342,7 @@ body.sfs .stagerow{flex:1 1 auto;min-height:0}
   <aside id="side">
     <div class="brand" id="homeBtn" title="Course overview" role="button" tabindex="0">
       <img class="blogo" src="app_logo.svg" alt="">
-      <div><div class="wm shine">Medical Terminology</div><div class="ver">Version 1.2.42 · Designed by Ahmed Kaftan</div></div>
+      <div><div class="wm shine">Medical Terminology</div><div class="ver">Version 1.2.43 · Designed by Ahmed Kaftan</div></div>
     </div>
     <button class="lvchip" id="lvChip" title="My progress"></button>
     <div id="sInstBox"></div>
@@ -1436,7 +1436,7 @@ body.sfs .stagerow{flex:1 1 auto;min-height:0}
 (function(){
 const A = window.APP, L = A.lectures, TM = A.terms;
 // TM[id] = [term, say, ar, def, defAr, cat, catAr, key(1/0), syllables, parts[[form,en,ar,type]]]
-const APP_VERSION = "1.2.42";
+const APP_VERSION = "1.2.43";
 const COLORS = ["#2E5C9A","#2D7A64","#B0642A","#5B4B9A","#A63D52","#957224","#2B7896","#1D7F7A"];
 const $ = (id) => document.getElementById(id);
 /* ===== Tablet install + offline ===== */
@@ -1658,7 +1658,7 @@ function countUp(root){
 }
 const SHELF_ICONS = ["book","cell","bone","heart","kidney","dna","brain","eye"];
 
-/* v1.2.42: 3D Human Atlas (BodyParts3D 4.0 CC BY 4.0, Human Atlas project MIT) opened from the dashboard */
+/* v1.2.43: 3D Human Atlas (BodyParts3D 4.0 CC BY 4.0, Human Atlas project MIT) opened from the dashboard */
 function atlasOpen(){
   let ov = $("atOv");
   if(!ov){
@@ -1999,7 +1999,7 @@ function narrStart(){
 function narrPause(){ NA.pause(); NR.on=false; clearTimeout(NR.timer); narrUI(); }
 function narrStop(){ clearTimeout(NR.timer); NA.pause(); NR.on=false; try{NA.removeAttribute("src");NA.load();}catch(e){} if($("nPlay")) narrUI(); }
 
-/* v1.2.42: 3D joint movements (MoveViewer, CC0 model) for Lecture 3 slides 32 and 33 */
+/* v1.2.43: 3D joint movements (MoveViewer, CC0 model) for Lecture 3 slides 32 and 33 */
 const MVMAP = { 31:["flexion","extension","abduction","adduction","rotation"], 32:["circumduction","pronation","supination","dorsiflexion","plantarflexion"] };
 const MVTITLE = { flexion:"Flexion", extension:"Extension", abduction:"Abduction", adduction:"Adduction", rotation:"Rotation", circumduction:"Circumduction", pronation:"Pronation", supination:"Supination", dorsiflexion:"Dorsiflexion", plantarflexion:"Plantar flexion" };
 function mvHotUpdate(){
